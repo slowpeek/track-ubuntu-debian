@@ -30,7 +30,10 @@ jobs:
           dl http://deb.debian.org/debian/dists/ debian.txt
           dl http://archive.debian.org/debian/dists/ debian-old.txt
 
-          dl http://archive.ubuntu.com/ubuntu/dists/ ubuntu.txt
+          # archive.ubuntu.com is behind cloudflare. It blocks curl requests even when
+          # trying "copy as curl" from firefox. Using another mirror here on purpose
+          dl https://mirrors.netix.net/ubuntu/archive/dists/ ubuntu.txt
+
           dl http://old-releases.ubuntu.com/ubuntu/dists/ ubuntu-old.txt
 
       - name: Commit and push changes
